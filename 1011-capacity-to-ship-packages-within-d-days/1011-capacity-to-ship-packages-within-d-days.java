@@ -1,40 +1,49 @@
-class Solution { 
-    public int shipWithinDays(int[] weights, int days) { 
-        int n = weights.length; 
-        int max = weights[0]; 
-        int sum= 0; 
-        for(int i=0; i<n; i++){ 
-            if(weights[i]> max) {
-                max =weights[i]; 
+class Solution {
+
+    public boolean isPossible(int[] weights, int days, int mid){
+       int day =1;
+        int sum =0;
+
+       for(int i=0; i<weights.length; i++){
+        if(sum+weights[i]<= mid){
+            sum+= weights[i];
+        }
+        else{
+            day++;
+            sum = weights[i];
+        }
+       } 
+
+       return day<=days;
+
+
+    }
+    public int shipWithinDays(int[] weights, int days) {
+        int low =0;
+        int high =0;
+        int max =-1;
+
+        for(int i=0; i<weights.length; i++){
+            high+=weights[i];
+
+            if(weights[i]>low){
+                low = weights[i];
             }
-            sum = sum+ weights[i]; 
-        }        
-        int low = max; 
-        int high= sum;        
-        while(low<= high){ 
-            int mid =low +(high-low)/2;            
-            if(isValid(mid, weights,days)){ 
-                high =mid - 1; 
-            }else { 
-                low =mid +1; 
-            } 
-        } 
-        return low;
-    } 
+        }
+int ans =-1;
+        while(low<=high){
+        int mid = low+(high-low)/2;
 
+        if(isPossible(weights, days, mid)){
+           ans = mid;
+           high = mid-1;
+        }
+        else{
+            low= mid+1;
+        }
+        }
+
+        return ans;
     
-    boolean isValid(int mid, int[] arr, int days){ 
-        int day = 1; 
-        int sum = 0; 
-        
-        for(int i=0; i<arr.length; i++){ 
-            if(arr[i] + sum > mid){ 
-                day++;
-                sum = 0; 
-            } 
-            sum += arr[i]; 
-        } 
-        return day <= days; 
-    }    
+    }
 }
-
